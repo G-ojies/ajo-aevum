@@ -86,7 +86,7 @@ node keeper.mjs --once --dry-run                                           # sho
 ## Build, test, deploy
 
 ```sh
-git clone --recursive <this repo> && cd ajo-aevum
+git clone --recursive https://github.com/G-ojies/ajo-aevum && cd ajo-aevum
 forge test                       # 23 tests, including fuzzed payout order and money conservation
 forge create src/Ajo.sol:Ajo --rpc-url https://rpc-test.qday.info --private-key $PK --broadcast
 forge verify-contract <address> src/Ajo.sol:Ajo --chain-id 44005 \
