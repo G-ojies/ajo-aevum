@@ -1,0 +1,7 @@
+{
+  "name": "ajo-keeper",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node keeper.mjs", "once": "node keeper.mjs --once", "dry": "node keeper.mjs --once --dry-run" },
+  "dependencies": { "viem": "2.21.54" }
+}

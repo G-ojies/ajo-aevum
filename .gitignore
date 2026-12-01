@@ -4,3 +4,6 @@ broadcast/
 .env
 PLAN*.md
 private/
+node_modules/
+demo/run.log
+__pycache__/
