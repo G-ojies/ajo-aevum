@@ -21,6 +21,8 @@ contribution on time, but only inside limits the member sets and can cancel at a
 
 ## Live on Aevum testnet
 
+**Try it: [ajo-aevum.vercel.app](https://ajo-aevum.vercel.app)** · **Demo video (2:39): [youtu.be/hxQS6etCPWQ](https://youtu.be/hxQS6etCPWQ)**
+
 | | |
 |---|---|
 | Network | QDay Aevum testnet, chain id 44005, RPC `https://rpc-test.qday.info` |
@@ -69,6 +71,29 @@ Safety details: checks-effects-interactions plus a reentrancy guard; every pull 
 arrived, so fee-on-transfer tokens are refused; the late fee can never exceed the contribution; round length, grace
 and member count are bounded.
 
+### Web app: `web/`
+
+A static page (plain HTML, CSS and ethers v6, no build step), live at
+[ajo-aevum.vercel.app](https://ajo-aevum.vercel.app). It reads everything from the contract and the QDay explorer.
+
+- **Wallets:** a browser wallet (it offers to add the Aevum testnet, chain id 44005), or test wallets kept in the
+  page's local storage. Several test wallets can sit side by side, so one person can play every member and the agent.
+  An empty wallet is told how to get tQDAY and tUSD8 from the QDay faucet.
+- **Circles:** create (the same limits as the contract, checked before sending), join, start and see the drawn payout
+  order.
+- **Pay:** one button; if the contract may not yet take the contribution, it asks for exactly that allowance first
+  (step 1 of 2). Late payments show the late fee before you pay.
+- **Autopay:** pick an agent, a per-round cap (defaults to the contribution, so no late fees), a total cap and an end
+  date. Revoke with one click.
+- **Agent console:** when the connected wallet is someone's agent, it lists what it may collect and, before sending,
+  says when the contract would refuse (late fee above the cap, total cap reached, expired, revoked, balance or
+  allowance too low).
+- **Payout:** enabled when everyone has paid or the grace period is over; otherwise it says when it opens.
+- **Errors in plain language:** every custom error in `Ajo.sol` has a sentence, shown instead of a raw revert.
+- **Activity:** every event for the circle, newest first, each linked to its transaction on the explorer.
+
+Run it locally with any static server: `cd web && python3 -m http.server 8000`.
+
 ### Keeper agent: `keeper/keeper.mjs`
 
 A small Node service (viem) that acts as an autopay agent. Every tick it reads each active circle and, for each
@@ -115,7 +140,7 @@ Compiler settings: solc 0.8.29, optimizer with via-IR, EVM version `paris`.
 2. Mandates signed off chain (EIP-712) so a member grants autopay without a separate transaction.
 3. Smart-account session keys once Aevum's account abstraction is available, so the mandate lives in the member's
    wallet instead of the circle contract.
-4. A mobile page for members: join with a link, see the order, the pot and who has paid.
+4. Push reminders before a round is due, and a share link that opens a circle straight to its Join button.
 
 ## License
 

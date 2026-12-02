@@ -166,7 +166,15 @@ async function send(label, fn) {
   try {
     const tx = await fn();
     t.innerHTML = `<b>${esc(label)}</b><br>Sent, waiting for the block… ${txLink(tx.hash)}`;
-    const rc = await tx.wait();
+    let rc = null;
+    for (let i = 0; i < 40 && !rc; i++) {
+      try { rc = await tx.wait(); } catch (err) {
+        if (err?.code === 'CALL_EXCEPTION') { rc = err.receipt || { status: 0 }; break; }
+        await new Promise((r) => setTimeout(r, 3000)); // RPC hiccup: ask again
+        rc = await provider.getTransactionReceipt(tx.hash).catch(() => null);
+      }
+    }
+    if (!rc) { t.remove(); toast(`<b>${esc(label)}</b>: sent, but the testnet has not confirmed it yet. ${txLink(tx.hash)}`, 'wait', 12000); return false; }
     t.remove();
     if (rc.status !== 1) { toast(`<b>${esc(label)}</b>: reverted on chain. ${txLink(tx.hash)}`, 'bad', 12000); return false; }
     toast(`<b>${esc(label)}</b>: done. ${txLink(tx.hash, 'View on explorer')}`, 'ok', 9000);
@@ -509,7 +517,7 @@ async function render() {
   if (rendering) { pending = true; return; }
   rendering = true; document.body.dataset.ready = '0';
   try {
-    await renderWallet();
+    await renderWallet().catch((e) => { console.warn('wallet', e); });
     const h = location.hash || '#/';
     let html;
     if (h.startsWith('#/c/')) html = await viewCircle(Number(h.slice(4)));
@@ -526,7 +534,10 @@ async function render() {
     if (focus) document.getElementById(focus)?.focus();
   } catch (e) {
     console.error(e);
-    $('#view').innerHTML = `<div class="card empty">Could not read the contract: ${esc(explain(e))}</div>`;
+    // The testnet RPC drops requests now and then: keep the last good view and try again shortly.
+    if (!$('#view').innerHTML.trim()) $('#view').innerHTML = '<div class="card empty">Reading the circles from the testnet…</div>';
+    $('#nettext').textContent = 'Testnet RPC slow, retrying…';
+    setTimeout(() => { if (!S.busy) refresh(); }, 3000);
   } finally {
     rendering = false;
     if (pending) { pending = false; render(); } else document.body.dataset.ready = '1';
