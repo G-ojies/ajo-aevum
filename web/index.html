@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajo on Aevum</title>
+<meta name="description" content="Savings circles paid in tUSD8 on the QDay Aevum testnet, with capped, revocable autopay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='none' stroke='%23c2410c' stroke-width='4'/><circle cx='16' cy='3' r='3' fill='%23c2410c'/></svg>">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#/" aria-label="Ajo on Aevum, home">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="16" cy="4" r="3.2" fill="currentColor"/></svg>
+      <span>Ajo <em>on Aevum</em></span>
+    </a>
+    <div class="net" id="net" title="QDay Aevum testnet">
+      <span class="dot" id="netdot"></span><span id="nettext">Connecting…</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="hero">
+    <h1>Save together. Nobody holds the pot.</h1>
+    <p>An ajo is a savings circle: everyone pays the same amount each round and the whole pot goes to one member, in turn,
+      until everyone has had theirs. Here the pot sits in a contract on the QDay Aevum testnet, paid in tUSD8, and you can
+      let an agent pay for you, only up to the limits you set, until you revoke it.</p>
+  </section>
+
+  <section class="card wallet" id="wallet" aria-live="polite"></section>
+
+  <div id="view"></div>
+</main>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<footer class="wrap foot">
+  <span>Testnet only. tUSD8 and tQDAY have no value.</span>
+  <a id="contractlink" target="_blank" rel="noopener">Contract</a>
+  <a href="https://github.com/G-ojies/ajo-aevum" target="_blank" rel="noopener">Source</a>
+</footer>
+
+<script type="module" src="app.js?v=5"></script>
+</body>
+</html>
